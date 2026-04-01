@@ -1,0 +1,92 @@
+#Practica con todos los temas dados hasta ahora
+
+#Sistema de gestion de misiones en un videojuego
+eleccion = 0
+
+#Diccionario con las caracteristicas del jugador
+jugador = {
+    "vida": 100,
+    "nivel": 1,
+    "dinero": 200,
+    "fuerza": 10,
+    "inventario": ("Espada", "Escudo", "Pocion de vida"),
+    "items comprados": []
+}
+
+#Menu de opciones para el jugador
+while eleccion != 6:
+    print("1. Ver estado actual")
+    print("2. Ir a mision")
+    print("3. Revisar inventario")
+    print("4. Comprar items")
+    print("5. Ver items comprados")
+    print("6. Salir")
+    eleccion = int(input("Elige una opción: "))
+
+#Acciones segun lo que quiera ejecutar el jugador   
+#Si el jugador elige ver su estado actual, se le mostrara su vida, nivel, dinero y fuerza
+    if eleccion == 1:
+        print(f"Vida: {jugador['vida']}")
+        print(f"Nivel: {jugador['nivel']}")
+        print(f"Dinero: {jugador['dinero']}")
+        print(f"Fuerza: {jugador['fuerza']}")
+
+#Al el jugador elegir ir a una mision, se le sumara 50 de dinero y subira 1 nivel.
+    elif eleccion == 2:
+        print("Has ido a una misión y has ganado 50 de dinero y subido de nivel")
+        jugador["dinero"] += 50
+        jugador["nivel"] += 1
+
+#Si el jugador quiere revisar su inventario, el ciclo for se encargara de mostrar cada item que tenga en su inventario.
+    elif eleccion == 3:
+        print("Inventario:")
+        for item in jugador["inventario"]:
+            print(f"- {item}")
+            
+#Si el jugador decide comprar items, se le mostrara un menu con los items disponibles y su precio. Si el jugador tiene suficiente dinero, se le descontara el dinero y se le aumentara la fuerza o vida segun el item comprado.
+    elif eleccion == 4:
+        print("Tienda de items:")
+        print("1. Espada de fuego - 100 de dinero")
+        print("2. Escudo de hielo - 80 de dinero")
+        print("3. Pocion de fuerza - 50 de dinero")
+        item_elegido = int(input("Elige un item para comprar: "))
+        
+        if item_elegido == 1 and jugador["dinero"] >= 100:
+            jugador["dinero"] -= 100
+            jugador["fuerza"] += 20
+            print("Has comprado la Espada de fuego, tu fuerza ha aumentado en 20")
+            agregar_item = "Espada de fuego"
+            jugador["items comprados"].append(agregar_item)
+        
+        elif item_elegido == 2 and jugador["dinero"] >= 80:
+            jugador["dinero"] -= 80
+            jugador["vida"] += 30
+            print("Has comprado el Escudo de hielo, tu vida ha aumentado en 30")
+            agregar_item = "Escudo de hielo"
+            jugador["items comprados"].append(agregar_item)
+        
+        elif item_elegido == 3 and jugador["dinero"] >= 50:
+            jugador["dinero"] -= 50
+            jugador["fuerza"] += 10
+            print("Has comprado la Pocion de fuerza, tu fuerza ha aumentado en 10")
+            agregar_item = "Pocion de fuerza"
+            jugador["items comprados"].append(agregar_item)
+        
+        else:
+            print("No tienes suficiente dinero para comprar ese item o opción no válida.")
+
+#Si el jugador elige ver los items comprados, se le mostrara una lista con los items que ha comprado durante el juego.
+    elif eleccion == 5:
+        print("Items comprados:")
+        for item in jugador["items comprados"]:
+            print(f"- {item}")
+
+#Si el jugador decide salir, el programa se cerrara y se le mostrara un mensaje de salida.
+    elif eleccion == 6:
+        print("Saliendo del juego...")
+        break
+
+#Si el jugador elige una opcion que no esta en el menu, se le indicara que la opcion no es valida y se le pedira que elija nuevamente.
+    else:
+        print("Opción no válida, por favor elige nuevamente.")
+
